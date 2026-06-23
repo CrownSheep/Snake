@@ -1,0 +1,66 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36930.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Snake.Platforms", "Snake.Platforms", "{2C2D71CE-45BD-4659-A527-DD3E53182ABE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Game", "Snake.Game\Snake.Game.csproj", "{09533EE4-BA14-4E1C-B361-809B9BDE1183}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Android.GL", "Snake.Android.GL\Snake.Android.GL.csproj", "{46637E1C-8A48-4D36-B77C-9683CB13AC03}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Oculus.GL", "Snake.Oculus.GL\Snake.Oculus.GL.csproj", "{303676CE-8176-4DDC-8EFD-589D7148118E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.WinForms.DX11", "Snake.WinForms.DX11\Snake.WinForms.DX11.csproj", "{FC15CA9F-D1BF-4205-B222-CCBA9ED7620B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.SDL2.GL", "Snake.SDL2.GL\Snake.SDL2.GL.csproj", "{BD000C01-73E3-4560-886E-4903D5D956C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Blazor.GL", "Snake.Blazor.GL\Snake.Blazor.GL.csproj", "{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{303676CE-8176-4DDC-8EFD-589D7148118E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{303676CE-8176-4DDC-8EFD-589D7148118E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{303676CE-8176-4DDC-8EFD-589D7148118E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{303676CE-8176-4DDC-8EFD-589D7148118E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC15CA9F-D1BF-4205-B222-CCBA9ED7620B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC15CA9F-D1BF-4205-B222-CCBA9ED7620B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC15CA9F-D1BF-4205-B222-CCBA9ED7620B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC15CA9F-D1BF-4205-B222-CCBA9ED7620B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{46637E1C-8A48-4D36-B77C-9683CB13AC03} = {2C2D71CE-45BD-4659-A527-DD3E53182ABE}
+		{303676CE-8176-4DDC-8EFD-589D7148118E} = {2C2D71CE-45BD-4659-A527-DD3E53182ABE}
+		{FC15CA9F-D1BF-4205-B222-CCBA9ED7620B} = {2C2D71CE-45BD-4659-A527-DD3E53182ABE}
+		{BD000C01-73E3-4560-886E-4903D5D956C0} = {2C2D71CE-45BD-4659-A527-DD3E53182ABE}
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B} = {2C2D71CE-45BD-4659-A527-DD3E53182ABE}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EC056B21-E7A1-460D-8991-6C77EBD9167A}
+	EndGlobalSection
+EndGlobal

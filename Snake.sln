@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Web", "Snake\Snake.Web\Snake.Web.csproj", "{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Game", "Snake\Snake.Game\Snake.Game.csproj", "{09533EE4-BA14-4E1C-B361-809B9BDE1183}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake.Desktop", "Snake\Snake.Desktop\Snake.Desktop.csproj", "{BD000C01-73E3-4560-886E-4903D5D956C0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B7D9CAD-0108-4D60-B8DE-48CA19F7356B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09533EE4-BA14-4E1C-B361-809B9BDE1183}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD000C01-73E3-4560-886E-4903D5D956C0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

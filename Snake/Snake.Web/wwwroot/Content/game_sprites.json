@@ -1,0 +1,47 @@
+﻿{
+  "spritesheets": {
+    "snake": {
+      "fileName": "snake_spritesheet"
+    },
+    "snake_simple": {
+      "fileName": "snake_simple_spritesheet"
+    },
+    "warning": {
+      "fileName": "warning_spritesheet"
+    }
+  },
+  "sprites": {
+    "warning": {
+      "spritesheet": "warning",
+      "width": 14,
+      "height": 12,
+      "x": 0,
+      "y": 0
+    },
+    "snake_parts": {
+      "spritesheet": "snake",
+      "width": 16,
+      "height": 16,
+      "x": 0,
+      "y": 0,
+      "sprites": [
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "body",
+          "index": 1
+        },
+        {
+          "name": "tail",
+          "index": 2
+        },
+        {
+          "name": "corner",
+          "index": 3
+        }
+      ]
+    }
+  }
+}
