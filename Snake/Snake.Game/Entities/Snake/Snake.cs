@@ -32,10 +32,10 @@ public class Snake : IGameEntity, ICollidable
             SnakePart head = parts[0];
 
             return new Rectangle(
-                (int)head.At.X - 8,
-                (int)head.At.Y - 8,
-                16,
-                16
+                (int)head.At.X - 7,
+                (int)head.At.Y - 7,
+                15,
+                15
             );
         }
     }
@@ -43,13 +43,15 @@ public class Snake : IGameEntity, ICollidable
     public bool ShowCollisionBox { get; set; }
     public int DrawOrder { get; }
     public Vector2 Position { get; set; }
+    
+    public int Length => parts.Count;
 
     private Sprite headSprite;
     private Sprite bodySprite;
     private Sprite tailSprite;
     private Sprite cornerSprite;
 
-    private static readonly TimeSpan movementTime = TimeSpan.FromMilliseconds(200);
+    private static readonly TimeSpan movementTime = TimeSpan.FromMilliseconds(250);
 
     private TimeSpan movementTimer;
 
@@ -66,13 +68,13 @@ public class Snake : IGameEntity, ICollidable
     public Snake(Vector2 position)
     {
         Position = position;
-        headSprite = GameSprites.Get("snake_parts:head");
+        headSprite = new Sprite(SnakeGame.snakeSpriteSheet, 0, 0, 16, 16);
         headSprite.Origin = new Vector2(headSprite.Width / 2, headSprite.Height / 2);
-        bodySprite = GameSprites.Get("snake_parts:body");
+        bodySprite = new Sprite(SnakeGame.snakeSpriteSheet, 16, 0, 16, 16);
         bodySprite.Origin = new Vector2(headSprite.Width / 2, headSprite.Height / 2);
-        tailSprite = GameSprites.Get("snake_parts:tail");
+        tailSprite = new Sprite(SnakeGame.snakeSpriteSheet, 32, 0, 16, 16);
         tailSprite.Origin = new Vector2(headSprite.Width / 2, headSprite.Height / 2);
-        cornerSprite = GameSprites.Get("snake_parts:corner");
+        cornerSprite = new Sprite(SnakeGame.snakeSpriteSheet, 48, 0, 16, 16);
         cornerSprite.Origin = new Vector2(headSprite.Width / 2, headSprite.Height / 2);
     }
 
@@ -126,14 +128,10 @@ public class Snake : IGameEntity, ICollidable
         for (int i = 0; i < parts.Count; i++)
         {
             SnakePart part = parts[i];
-            // Calculate the visual position of the segment at the moment by
-            // lerping between its "at" and "to" position by the movement
-            // offset lerp amount
+
             Vector2 pos = Vector2.Lerp(part.At, part.To, movementProgress);
             // Vector2 pos = part.To;
-
-            // Draw the slime sprite at the calculated visual position of this
-            // segment
+            
             if (i == 0)
             {
                 headSprite.Rotation = (float)(Math.Atan2(part.Direction.Y, part.Direction.X) + Math.PI / 2);
@@ -169,7 +167,7 @@ public class Snake : IGameEntity, ICollidable
 
         movementTimer = TimeSpan.Zero;
 
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 7; i++)
         {
             Grow();
         }
@@ -194,6 +192,7 @@ public class Snake : IGameEntity, ICollidable
 
             if (head.At == segment.At)
             {
+                Die();
             }
         }
     }
@@ -204,7 +203,7 @@ public class Snake : IGameEntity, ICollidable
 
         return head.Direction != nextDirection;
     }
-
+    
     public void Grow()
     {
         SnakePart tail = parts[parts.Count - 1];
@@ -215,6 +214,14 @@ public class Snake : IGameEntity, ICollidable
         newTail.Direction = Vector2.Normalize(tail.At - newTail.At);
 
         parts.Add(newTail);
+    }
+
+    public void Shrink()
+    {
+        if (parts.Count > 1)
+        {
+            parts.RemoveAt(parts.Count - 1);
+        }
     }
 
     public void Die()

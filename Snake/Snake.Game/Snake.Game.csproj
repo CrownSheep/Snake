@@ -37,17 +37,10 @@
         <Compile Include="Ext\Polyline.cs" />
         <Compile Include="Ext\SpriteBatchExt.cs" />
         <Compile Include="GameSounds.cs" />
-        <Compile Include="GameSprites.cs" />
         <Compile Include="Graphics\AnimatedSprite.cs" />
         <Compile Include="Graphics\Sprite.cs" />
         <Compile Include="Graphics\SpriteAnimationFrame.cs" />
         <Compile Include="SnakeGame.cs"/>
-        <Compile Include="SpriteParser\SpriteConfig.cs" />
-        <Compile Include="SpriteParser\SpriteDef.cs" />
-        <Compile Include="SpriteParser\SpriteFactory.cs" />
-        <Compile Include="SpriteParser\SpriteLoader.cs" />
-        <Compile Include="SpriteParser\SpriteSheetDef.cs" />
-        <Compile Include="SpriteParser\SubSpriteDef.cs" />
         <Compile Include="Util\Input\Keyboard\KeyboardManager.cs" />
         <Compile Include="Util\Input\Keyboard\MultiKey.cs" />
         <Compile Include="Util\Input\Pointer\Mouse\MouseManager.cs" />
@@ -69,9 +62,6 @@
       <Content Include="Content\bin\DesktopGL\spritesheets\warning_spritesheet.xnb" />
       <Content Include="Content\bin\DesktopGL\warning.xnb" />
       <Content Include="Content\explosion_mix.wav" />
-      <None Include="Content\game_sprites.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
       <Content Include="Content\obj\DesktopGL\SnakeContent.kniContent" />
       <Content Include="Content\obj\DesktopGL\SnakeContent\explosion_mix.kniContent" />
       <Content Include="Content\obj\DesktopGL\SnakeContent\spritesheets\snake_simple_spritesheet.kniContent" />

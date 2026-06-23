@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,10 +18,15 @@ public class ObstacleManager : IGameEntity
     public bool isEnabled { get; set; }
     public int DrawOrder => 0;
     
+    private float waitTimer;
+    private float waitDuration = 3f;
+    
     private float spawnTimer;
     private float spawnInterval = 0.1f;
     
     private const int TILE_SIZE = 16;
+    
+    private const int MinBombDistance = 3 * TILE_SIZE;
 
     public ObstacleManager(EntityManager entityManager, Snake.Snake snake)
     {
@@ -31,6 +37,7 @@ public class ObstacleManager : IGameEntity
 
     public void Draw(SpriteBatch spriteBatch, GameTime gameTime)
     {
+        
     }
 
     public void Update(GameTime gameTime)
@@ -39,8 +46,13 @@ public class ObstacleManager : IGameEntity
             return;
 
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        spawnTimer += dt;
+        waitTimer += dt;
 
+        if (waitTimer < waitDuration) {
+            return;
+        }
+        
+        spawnTimer += dt;
         if (spawnTimer >= spawnInterval)
         {
             spawnTimer = 0f;
@@ -52,28 +64,47 @@ public class ObstacleManager : IGameEntity
 
     private void SpawnBomb()
     {
-        int gridWidth = 50;
-        int gridHeight = 30;
+        var bombs = entityManager.GetEntitiesOfType<Bomb>();
 
-        Vector2 position;
+        int gridWidth = 17;
+        int gridHeight = 10;
 
-        int attempts = 0;
-
-        do
+        for (int attempts = 0; attempts < 30; attempts++)
         {
-            int x = random.Next(gridWidth) * TILE_SIZE;
-            int y = random.Next(gridHeight) * TILE_SIZE;
+            int x = random.Next(gridWidth) * 16;
+            int y = random.Next(gridHeight) * 16;
 
-            position = new Vector2(x, y);
-            attempts++;
-            
-            if (attempts > 20)
-                return;
+            Vector2 pos = new Vector2(x, y);
 
-        } while (IsOnSnake(position));
+            if (IsOnSnake(pos))
+                continue;
 
-        Bomb bomb = new Bomb(snake, position, entityManager);
-        entityManager.AddEntity(bomb);
+            if (IsTooCloseToOtherBombs(pos, bombs))
+                continue;
+
+            entityManager.AddEntity(new Bomb(snake, pos, entityManager));
+            return;
+        }
+    }
+    
+    private bool IsTooCloseToOtherBombs(Vector2 pos, IEnumerable<Bomb> bombs)
+    {
+        Rectangle newTile = new((int)pos.X, (int)pos.Y, 16, 16);
+
+        foreach (var bomb in bombs)
+        {
+            Rectangle existing = bomb.CollisionBox;
+
+            float dx = existing.X - newTile.X;
+            float dy = existing.Y - newTile.Y;
+
+            float distSq = dx * dx + dy * dy;
+
+            if (distSq < MinBombDistance * MinBombDistance)
+                return true;
+        }
+
+        return false;
     }
     
     private bool IsOnSnake(Vector2 pos)

@@ -23,9 +23,15 @@ public class Bomb : IGameEntity, ICollidable
 
     public Vector2 Position { get; set; }
 
-    private float Timer { get; set; } = 0.3f;
+    private const float FUSE = 0.42f;
+    
+    private const float SPAWN_FADE_TIME = 0.54f;
+    private float spawnFade = SPAWN_FADE_TIME;
+
+    private float Timer { get; set; } = FUSE;
 
     private Sprite warningSprite;
+    private Sprite redWarningSprite;
 
     private SoundEffect warningSoundEffect;
     private SoundEffect explosionSoundEffect;
@@ -43,48 +49,96 @@ public class Bomb : IGameEntity, ICollidable
     public Bomb(Snake.Snake snake, Vector2 position, EntityManager entityManager)
     {
         Position = position;
-        warningSprite = GameSprites.Get("warning");
+        warningSprite = new Sprite(SnakeGame.warningSpriteSheet, 0, 0, 14, 12);
+        redWarningSprite = new Sprite(SnakeGame.warningSpriteSheet, 14, 0, 14, 12);
         this.snake = snake;
         this.entityManager = entityManager;
         warningSoundEffect = GameSounds.GetSfx("warning");
         explosionSoundEffect = GameSounds.GetSfx("explosion_mix");
-
-        warningSoundEffect.Play();
     }
 
     public void Update(GameTime gameTime)
     {
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        
+        if (spawnFade > 0f)
+        {
+            spawnFade -= dt;
+            spawnFade = Math.Max(0f, spawnFade);
+            return;
+        }
+        
         if (!StartTimer)
         {
             if (CollisionBox.Intersects(snake.CollisionBox))
             {
                 StartTimer = true;
+                warningSoundEffect.Play();
             }
 
             return;
         }
-
-        Timer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-
-        if(!didSnakeChangeDirection && snake.ChangedDirection())
-            didSnakeChangeDirection = true;
         
+        if (!exploded)
+            Timer -= dt;
+
+        Timer = Math.Max(0, Timer);
+
+        if (!didSnakeChangeDirection && snake.ChangedDirection())
+            didSnakeChangeDirection = true;
+
         if (!exploded && Timer <= 0)
         {
-            explosionSoundEffect.Play(0.3f, 1f, 0f);
-            
             exploded = true;
-            
+
             if (!didSnakeChangeDirection)
-                snake.Die();
+            {
+                if (snake.Length > 1)
+                {
+                    snake.Shrink();
+                    explosionSoundEffect.Play(0.3f, 1f, 0f);
+                }
+                else
+                {
+                    snake.Die();
+                }
+            }
         }
     }
 
     public void Draw(SpriteBatch spriteBatch, GameTime gameTime)
     {
+        float fadeT = 1f - (spawnFade / SPAWN_FADE_TIME);
+        fadeT = MathHelper.Clamp(fadeT, 0f, 1f);
+
+        if (!StartTimer && spawnFade > 0f)
+        {
+            // soft fade-in
+            float alpha = fadeT;
+
+            Color color = Color.White * alpha;
+
+            warningSprite.Scale = 1f;
+            warningSprite.TintColor = color;
+            warningSprite.Draw(spriteBatch, Position);
+
+            return;
+        }
+
         if (!StartTimer) return;
 
-        if (Timer is < 0.18f or > 0.2f)
-            warningSprite.Draw(spriteBatch, Position);
+        float t = Timer / FUSE;
+
+        float blinkSpeed = MathHelper.Lerp(2f, 20f, t);
+
+        bool visible = (MathF.Sin((float)gameTime.TotalGameTime.TotalSeconds * blinkSpeed) > 0);
+
+        if (!visible)
+            return;
+
+        float scale = 1f + t * 0.3f;
+
+        redWarningSprite.Scale = scale;
+        redWarningSprite.Draw(spriteBatch, Position);
     }
 }

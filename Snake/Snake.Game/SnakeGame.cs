@@ -24,6 +24,9 @@ namespace Snake
         private Entities.Snake.Snake snake;
     
         private ObstacleManager obstacleManager;
+        
+        public static Texture2D snakeSpriteSheet;
+        public static Texture2D warningSpriteSheet;
 
         public SnakeGame()
         {
@@ -45,8 +48,7 @@ namespace Snake
             graphics.PreferredBackBufferWidth = 816;
             graphics.PreferredBackBufferHeight = 480;
             graphics.ApplyChanges();
-
-            GameSprites.Init(Content);
+            
             GameSounds.Init(Content);
 
             base.Initialize();
@@ -61,6 +63,8 @@ namespace Snake
             // Create a new SpriteBatch, which can be used to draw textures.
             spriteBatch = new SpriteBatch(GraphicsDevice);
 
+            snakeSpriteSheet = Content.Load<Texture2D>("spritesheets/snake_spritesheet");
+            warningSpriteSheet = Content.Load<Texture2D>("spritesheets/warning_spritesheet");
                     
             snake = new Entities.Snake.Snake(new Vector2(0, 0));
             snake.Initialize(new Vector2(8), 16);
@@ -110,11 +114,6 @@ namespace Snake
             KeyboardManager.Update();
 
             entityManager.UpdateEntities(gameTime);
-
-            if (KeyboardManager.WasKeyDown(Keys.Space))
-            {
-                snake.Grow();
-            }
 
             base.Update(gameTime);
         }
